@@ -1,0 +1,6 @@
+{
+  "name": "Divine Elevated Solution",
+  "description": "Premium construction, renovation, property maintenance, and full-service property management based in Columbia, Maryland.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
