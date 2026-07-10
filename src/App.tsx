@@ -144,8 +144,13 @@ export default function App() {
               className="flex items-center gap-3 cursor-pointer group"
               id="brand-logo"
             >
-              <div className="w-10 h-10 bg-[#0F2D52] rounded-sm flex items-center justify-center border-b-2 border-[#C9A227] transition group-hover:scale-105">
-                <Sparkles className="w-5 h-5 text-[#C9A227]" />
+              <div className="w-11 h-11 bg-white rounded-none flex items-center justify-center border-b-2 border-[#C9A227] transition group-hover:scale-105 overflow-hidden shadow-inner">
+                <img 
+                  src="https://5om6efcajb04dm3v.public.blob.vercel-storage.com/Create_logo_Divine_Elevated_2K_202607110456.jpeg" 
+                  alt="Divine Elevated Logo" 
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
               </div>
               <div className="flex flex-col text-left">
                 <span className="block font-display font-black text-xl tracking-tighter leading-none text-[#0F2D52] group-hover:text-[#C9A227] transition">
@@ -279,24 +284,37 @@ export default function App() {
           <section id="section-home">
             
             {/* HERO SECTION - CLEAN MINIMALISM ACCENTS */}
-            <div className="relative bg-white border-b-2 border-gray-200">
-              <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[600px]">
+            <div className="relative overflow-hidden border-b-2 border-gray-200 bg-[#051426]">
+              {/* Background Image with elegant dark tint to guard text legibility and show picture fully */}
+              <div className="absolute inset-0 z-0">
+                <video
+                  src="https://5om6efcajb04dm3v.public.blob.vercel-storage.com/Create_video_for_Divine_Elevated_202607110428.mp4"
+                  className="w-full h-full object-cover object-center filter brightness-90"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                />
+                <div className="absolute inset-0 bg-black/45 z-10" />
+              </div>
+
+              <div className="max-w-5xl mx-auto min-h-[500px] flex flex-col justify-center py-12 relative z-10">
                 
-                {/* Hero Left: Spacious Minimal Layout Column */}
-                <div className="lg:col-span-7 p-8 sm:p-12 lg:p-16 flex flex-col justify-center md:gap-8 gap-5 bg-white relative">
+                {/* Hero: Spacious Minimal Layout Column */}
+                <div className="p-8 sm:p-12 flex flex-col justify-center md:gap-8 gap-5 bg-transparent relative">
                   {/* Absolute Minimal Gold Bar Accent (from the guide!) */}
-                  <div className="absolute top-10 left-8 sm:left-12 lg:left-16 w-24 h-1 bg-[#C9A227]"></div>
+                  <div className="absolute top-10 left-8 sm:left-12 lg:left-12 w-24 h-1 bg-[#C9A227]"></div>
 
                   <div className="space-y-4 pt-4 text-left">
                     <span className="block font-mono text-[10px] tracking-[0.2em] font-bold text-[#C9A227] uppercase">
                       Columbia, Maryland • Licensed & Insured
                     </span>
-                    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black text-[#0F2D52] leading-[1.1] tracking-tight">
+                    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black text-white leading-[1.1] tracking-tight">
                       Building Excellence.<br />
                       <span className="text-[#C9A227]">Managing Properties.</span><br />
                       Delivering Results.
                     </h2>
-                    <p className="text-sm sm:text-base text-[#0F2D52]/80 max-w-xl leading-relaxed">
+                    <p className="text-sm sm:text-base text-gray-200 max-w-xl leading-relaxed">
                       Divine Elevated Solution is Columbia's premium full-service contractor and property management partner. We craft beautiful renovations and maintain residential & commercial spaces with master efficiency.
                     </p>
                   </div>
@@ -305,14 +323,14 @@ export default function App() {
                   <div className="flex flex-col sm:flex-row gap-4 pt-2">
                     <button
                       onClick={() => setIsEstimateOpen(true)}
-                      className="bg-[#0F2D52] text-white px-8 py-4.5 rounded-sm font-display font-bold uppercase tracking-widest text-xs shadow-md hover:bg-black transition-all cursor-pointer text-center"
+                      className="bg-[#C9A227] text-slate-950 px-8 py-4.5 rounded-none font-display font-bold uppercase tracking-widest text-xs shadow-md hover:bg-white hover:text-slate-950 transition-all cursor-pointer text-center"
                     >
                       Request a Free Estimate
                     </button>
                     
                     <a
                       href="tel:6673910084"
-                      className="border-2 border-[#0F2D52] text-[#0F2D52] px-8 py-4.5 rounded-sm font-display font-bold uppercase tracking-widest text-xs hover:bg-[#0F2D52] hover:text-white transition-all text-center flex items-center justify-center gap-2"
+                      className="border-2 border-white text-white px-8 py-4.5 rounded-none font-display font-bold uppercase tracking-widest text-xs hover:bg-[#C9A227] hover:text-slate-950 hover:border-[#C9A227] transition-all text-center flex items-center justify-center gap-2"
                     >
                       <Phone className="w-3.5 h-3.5" />
                       <span>Call Desk</span>
@@ -320,61 +338,18 @@ export default function App() {
                   </div>
 
                   {/* Minimalist Stats Table (from the guide!) */}
-                  <div className="mt-4 grid grid-cols-3 gap-6 pt-6 border-t border-gray-100">
+                  <div className="mt-4 grid grid-cols-3 gap-6 pt-6 border-t border-white/15">
                     <div className="flex flex-col text-left">
                       <span className="text-3xl font-display font-bold text-[#C9A227]">15+</span>
-                      <span className="text-[10px] uppercase font-bold tracking-wider opacity-60 text-[#0F2D52]">Years Experience</span>
+                      <span className="text-[10px] uppercase font-bold tracking-wider text-gray-300">Years Experience</span>
                     </div>
                     <div className="flex flex-col text-left">
                       <span className="text-3xl font-display font-bold text-[#C9A227]">500+</span>
-                      <span className="text-[10px] uppercase font-bold tracking-wider opacity-60 text-[#0F2D52]">Projects Done</span>
+                      <span className="text-[10px] uppercase font-bold tracking-wider text-gray-300">Projects Done</span>
                     </div>
                     <div className="flex flex-col text-left">
                       <span className="text-3xl font-display font-bold text-[#C9A227]">100%</span>
-                      <span className="text-[10px] uppercase font-bold tracking-wider opacity-60 text-[#0F2D52]">Satisfaction</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Hero Right: Solid Navy Container with Interactive 3D Model & Metadata overlay (from the guide!) */}
-                <div className="lg:col-span-5 bg-[#0F2D52] relative overflow-hidden flex flex-col justify-between p-8 sm:p-12 min-h-[400px]">
-                  {/* Subtle vector background overlay */}
-                  <div className="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#C9A227_1px,transparent_1px)] [background-size:20px_20px] z-0"></div>
-                  
-                  {/* Interactive Three.js model inside */}
-                  <div className="absolute inset-0 z-10 flex items-center justify-center">
-                    <div className="w-full h-full max-w-sm max-h-sm opacity-90">
-                      <ThreeCanvas />
-                    </div>
-                  </div>
-
-                  {/* Content Overlays - Top block */}
-                  <div className="relative z-20 self-end text-right bg-[#0F2D52]/40 backdrop-blur-sm p-4 border-r-2 border-[#C9A227]">
-                    <span className="font-mono text-[9px] text-[#C9A227] tracking-widest uppercase font-bold">MODELLING CORE</span>
-                  </div>
-
-                  {/* Content Overlays - Bottom block */}
-                  <div className="relative z-20 text-white text-left self-stretch">
-                    <div className="bg-[#C9A227] w-12 h-1 mb-4"></div>
-                    <h3 className="text-xl sm:text-2xl font-bold font-display mb-2 text-white">Columbia's Trusted Partner</h3>
-                    <p className="text-xs leading-relaxed opacity-80 mb-6 max-w-sm text-gray-200">
-                      Licensed and insured experts dedicated to high-quality craftsmanship, integrity, and efficiency in every square foot we manage or build.
-                    </p>
-                    
-                    {/* Micro details layout (from the guide!) */}
-                    <div className="flex flex-col gap-2.5 text-xs font-mono opacity-70 border-t border-white/10 pt-4">
-                      <div className="flex justify-between border-b border-white/5 pb-1">
-                        <span>Email Address</span>
-                        <span className="text-gray-100 font-semibold">e.harr0827@gmail.com</span>
-                      </div>
-                      <div className="flex justify-between border-b border-white/5 pb-1">
-                        <span>Service Range</span>
-                        <span className="text-gray-100 font-semibold">Howard County & statewide MD</span>
-                      </div>
-                      <div className="flex justify-between pb-1">
-                        <span>Operations Status</span>
-                        <span className="text-emerald-400 font-bold uppercase tracking-widest">Available For Projects</span>
-                      </div>
+                      <span className="text-[10px] uppercase font-bold tracking-wider text-gray-300">Satisfaction</span>
                     </div>
                   </div>
                 </div>
@@ -1297,8 +1272,13 @@ export default function App() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-gray-900">
             {/* Logo */}
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-slate-950 rounded-none flex items-center justify-center border border-[#C9A227]/40 text-[#C9A227]">
-                <Sparkles className="w-4 h-4" />
+              <div className="w-10 h-10 bg-white rounded-none flex items-center justify-center border border-[#C9A227]/40 overflow-hidden">
+                <img 
+                  src="https://5om6efcajb04dm3v.public.blob.vercel-storage.com/Create_logo_Divine_Elevated_2K_202607110456.jpeg" 
+                  alt="Divine Elevated Logo" 
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
               </div>
               <div className="text-left">
                 <span className="block font-display font-bold text-white text-sm tracking-widest uppercase">DIVINE ELEVATED</span>
