@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { 
   Hammer, 
   Home, 
@@ -26,7 +26,9 @@ import {
   Sparkles, 
   Building2,
   Calendar,
-  Clock
+  Clock,
+  Volume2,
+  VolumeX
 } from "lucide-react";
 
 import { SERVICES_DATA, PROPERTY_MANAGEMENT_FEATURES, PROJECTS_DATA, TESTIMONIALS_DATA } from "./data";
@@ -40,6 +42,17 @@ export default function App() {
   // Navigation & tabs
   const [activeTab, setActiveTab] = useState<string>("home");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Video audio control
+  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const handleToggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(videoRef.current.muted);
+    }
+  };
   
   // Modals & triggers
   const [isEstimateOpen, setIsEstimateOpen] = useState(false);
@@ -288,15 +301,36 @@ export default function App() {
               {/* Background Image with elegant dark tint to guard text legibility and show picture fully */}
               <div className="absolute inset-0 z-0">
                 <video
+                  ref={videoRef}
                   src="https://5om6efcajb04dm3v.public.blob.vercel-storage.com/Create_video_for_Divine_Elevated_202607110428.mp4"
                   className="w-full h-full object-cover object-center filter brightness-90"
                   autoPlay
                   loop
-                  muted
+                  muted={isMuted}
                   playsInline
                 />
                 <div className="absolute inset-0 bg-black/45 z-10" />
               </div>
+
+              {/* Mute/Unmute Toggle Button */}
+              <button
+                onClick={handleToggleMute}
+                className="absolute bottom-6 right-6 z-20 bg-black/60 hover:bg-[#C9A227] text-white hover:text-slate-950 p-3 rounded-full border border-white/20 transition-all duration-300 flex items-center justify-center gap-2 text-xs font-mono font-bold tracking-widest cursor-pointer group shadow-lg"
+                aria-label={isMuted ? "Unmute video" : "Mute video"}
+                title={isMuted ? "Unmute audio" : "Mute audio"}
+              >
+                {isMuted ? (
+                  <>
+                    <VolumeX className="w-4 h-4" />
+                    <span className="max-w-0 overflow-hidden group-hover:max-w-[100px] transition-all duration-300 ease-out whitespace-nowrap">UNMUTE VIDEO</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="w-4 h-4 animate-pulse" />
+                    <span className="max-w-0 overflow-hidden group-hover:max-w-[100px] transition-all duration-300 ease-out whitespace-nowrap">MUTE VIDEO</span>
+                  </>
+                )}
+              </button>
 
               <div className="max-w-5xl mx-auto min-h-[500px] flex flex-col justify-center py-12 relative z-10">
                 
